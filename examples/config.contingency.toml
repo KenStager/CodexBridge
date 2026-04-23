@@ -1,0 +1,14 @@
+# Contingency: point Codex at the local codexbridge proxy instead of Azure.
+# Use only if Phase 0 fails with 400-class errors pointing at x-codex-* headers.
+#
+# Start the proxy in another terminal:
+#   python -m codexbridge --upstream https://YOUR_RESOURCE.openai.azure.com
+
+model = "YOUR_DEPLOYMENT_NAME"
+model_provider = "azure_bridge"
+model_reasoning_effort = "medium"
+
+[model_providers.azure_bridge]
+name = "Azure OpenAI (local bridge)"
+base_url = "http://127.0.0.1:8787/openai/v1"
+wire_api = "responses"

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codexbridge"
+version = "0.1.0"
+description = "Thin header-sanitizer reverse proxy so OpenAI Codex CLI can reach Azure OpenAI with Microsoft Entra ID instead of API keys."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "CodexBridge contributors" }]
+keywords = ["codex", "azure-openai", "entra", "proxy", "foundry"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development",
+  "Topic :: Internet :: Proxy Servers",
+]
+
+dependencies = [
+  "httpx>=0.28,<0.29",
+  "starlette>=0.47,<0.48",
+  "uvicorn[standard]>=0.35,<0.36",
+  "azure-identity>=1.19,<2",
+  "anyio>=4.4,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+  "respx>=0.22",
+]
+
+[project.scripts]
+codexbridge = "codexbridge.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codexbridge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"

@@ -1,0 +1,21 @@
+# Phase 0: direct Entra auth, no proxy. Place at ~/.codex/config.toml.
+
+model = "YOUR_DEPLOYMENT_NAME"             # MUST be the Azure deployment name, not the catalog model name
+model_provider = "azure_entra"
+model_reasoning_effort = "medium"
+
+[model_providers.azure_entra]
+name = "Azure OpenAI (Entra)"
+base_url = "https://YOUR_RESOURCE.openai.azure.com/openai/v1"
+wire_api = "responses"
+
+[model_providers.azure_entra.auth]
+command = "az"
+args = [
+  "account", "get-access-token",
+  "--resource", "https://cognitiveservices.azure.com",
+  "--query", "accessToken",
+  "-o", "tsv",
+]
+timeout_ms = 10000
+refresh_interval_ms = 1800000
